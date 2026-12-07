@@ -1,0 +1,25 @@
+name: Deploy Website to Static.app
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy HTML Website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to Static.app
+        uses: designmodo/static-app-deploy-action@v1.0.0
+        with:
+          api-key: ${{ secrets.STATIC_APP_API_KEY }}
+          pid: h80qyk739m
+          build-dir: ./
+          install-command: 'echo "Plain HTML website - no dependencies required"'
