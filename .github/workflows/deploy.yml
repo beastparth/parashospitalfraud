@@ -4,22 +4,33 @@ on:
   push:
     branches:
       - main
-
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   deploy:
     name: Deploy HTML Website
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Verify Static.app API key is configured
+        shell: bash
+        env:
+          STATIC_APP_API_KEY: ${{ secrets.STATIC_APP_API_KEY }}
+        run: |
+          if [ -z "$STATIC_APP_API_KEY" ]; then
+            echo "::error::Missing GitHub Actions secret STATIC_APP_API_KEY. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
       - name: Deploy to Static.app
         uses: designmodo/static-app-deploy-action@v1.0.0
         with:
-          api-key: ${{ secrets.h80qyk739m }}
+          api-key: ${{ secrets.STATIC_APP_API_KEY }}
           pid: h80qyk739m
           build-dir: ./
           install-command: 'echo "Plain HTML website - no dependencies required"'
