@@ -19,7 +19,7 @@ jobs:
       - name: Deploy to Static.app
         uses: designmodo/static-app-deploy-action@v1.0.0
         with:
-          api-key: ${{ secrets.STATIC_APP_API_KEY }}
+          api-key: ${{ secrets.h80qyk739m }}
           pid: h80qyk739m
           build-dir: ./
           install-command: 'echo "Plain HTML website - no dependencies required"'
